@@ -1,3 +1,8 @@
+# Input handling
+# The puzzle input consists of 3-digit numbers separated by newline characters
+# I store the input as one large string. Then, I convert it into a list of characters, and extract
+# each 3-digit number by skipping the newline separator between consecutive numbers
+
 # Part 1
 
 input = list(input)
