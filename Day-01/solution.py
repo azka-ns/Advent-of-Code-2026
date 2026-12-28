@@ -1,0 +1,39 @@
+# Part 1
+
+input = list(input)
+iterator = 0
+num_array = []
+while iterator < len(input):
+    my_num = input[iterator:iterator+3]
+    str = ""
+    for item in my_num:
+        str += item
+    num_array.append(int(str))
+    iterator += 4
+
+count_list = {}
+for element in num_array:
+    if element not in count_list:
+        count_list[element] = 1
+    else:
+        count_list[element] += 1
+
+# borrowed from my own solution of 'Top K Frequent Elements' on LeetCode because # brain fog
+answer_list = []
+for i in range(3):
+    greatest = -float("infinity")
+    item = ''
+    for key, value in count_list.items():
+        if key not in answer_list and value >= greatest:
+            greatest = value
+            item = key
+    answer_list.append(item)
+
+# the following block of code checks that the print statement runs only three times, and only for keys that are a part of count_list dictionary
+for key, value in count_list.items():
+    if value >= 6:
+        print(key, value)
+
+# computing the final product
+result = math.prod(answer_list)
+print(result)
