@@ -42,3 +42,33 @@ for key, value in count_list.items():
 # computing the final product
 result = math.prod(answer_list)
 print(result)
+
+# Part 2
+# For part 2, I just changed the comparison metrics around from part 1 to find the three least frequent elements
+
+answer_list = []
+for i in range(3):
+    greatest = float("infinity")
+    item = ''
+    for key, value in count_list.items():
+        if key not in answer_list and value <= greatest:
+            greatest = value
+            item = key
+    answer_list.append(item)
+
+# Manually finding the number of appearances of the three least frequent elements
+print(answer_list)
+print(count_list[114])
+print(count_list[772])
+print(count_list[785])
+
+# the block of code below prints all (key, value) pairs where value <= 2 (because 2 is the highest frequency in the answer_list computed above
+# It helps me manually confirm that there are only three elements with appearances less or equal to 2 
+# And that they are the same as those in my answer_list array
+
+for key, value in count_list.items():
+    if value <= 2:
+        print(key, value)
+
+result = math.prod(answer_list)
+print(result)
