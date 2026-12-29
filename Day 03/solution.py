@@ -1,0 +1,35 @@
+# Part 1
+# mainly, used the functionalities of the .find() function
+
+my_array = []
+item = 0
+while item < len(grid):
+    mini_array = ""
+    while grid[item] != "\n":
+        mini_array += grid[item]
+        item += 1
+    my_array.append(mini_array)
+    item += 1
+
+def row_scanner(row_string, m_array, element_coordinates):
+    element_x = element_coordinates[0] # is the row number
+    element_y = element_coordinates[1]
+    # element_y shows position within that row
+    next_hash = row_string.find("#", element_y+1, len(row_string))
+    count = 0
+    while next_hash != -1:
+        horizontal_distance = next_hash - element_y
+        if (element_x + horizontal_distance < len(m_array))  and (element_y + horizontal_distance < len(m_array[0])):
+            if m_array[element_x + horizontal_distance][element_y] == '#' and m_array[element_x + horizontal_distance][element_y + horizontal_distance] == '#':
+                count += 1
+        next_hash = row_string.find("#", next_hash + 1, len(row_string))
+    return count
+
+main_count = 0
+for row in range(len(my_array)):
+    for col in range(len(my_array[row])):
+        if my_array[row][col] == "#":
+            row_count = row_scanner(my_array[row], my_array, (row, col))
+            main_count += row_count
+
+print(main_count)
